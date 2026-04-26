@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bronx Lanchonete | O Verdadeiro Sabor Urbano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --cor-primaria: #ff4757; /* Vermelho/Laranja apetitoso */
+            --cor-escura: #2f3542;
+            --cor-clara: #f1f2f6;
+            --cor-texto: #57606f;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--cor-texto);
+            background-color: var(--cor-clara);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Navegação */
+        header {
+            background-color: var(--cor-escura);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 2rem;
+            font-family: 'Oswald', sans-serif;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--cor-primaria);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--cor-primaria);
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--cor-primaria);
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #ff6b81;
+        }
+
+        /* Diferenciais */
+        .diferenciais {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 4rem 5%;
+            background-color: white;
+            text-align: center;
+        }
+
+        .item-dif {
+            flex: 1;
+            min-width: 250px;
+            margin: 15px;
+            padding: 20px;
+        }
+
+        .item-dif i {
+            font-size: 3rem;
+            color: var(--cor-primaria);
+            margin-bottom: 15px;
+        }
+
+        /* Cardápio / Destaques */
+        .cardapio {
+            padding: 5rem 5%;
+            background-color: var(--cor-clara);
+            text-align: center;
+        }
+
+        .grid-cardapio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .item-cardapio {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .item-cardapio img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .info-cardapio {
+            padding: 20px;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-escura);
+            color: white;
+            text-align: center;
+            padding: 3rem 5% 1rem;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--cor-primaria);
+        }
+
+        .contato-info {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .contato-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">BRONX <span>LANCHONETE</span></a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="https://pedido.brendi.com.br/bronx-lancheteria-das-laranjeiras?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRzdgRanDZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAae-AOQbF0Kh_TT7fzVzcq4aX08oROPr-tHojWNBsFdRM8LNwTBLu7RwreHZEg_aem_Ic0Kp5IeE31Yc8OZ99D0aw" target="_blank">Cardápio Online</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>O Sabor das Ruas</h1>
+        <p>Hambúrgueres artesanais feitos com aquela pegada urbana que você só encontra no Bronx.</p>
+        <a href="https://pedido.brendi.com.br/bronx-lancheteria-das-laranjeiras?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRzdgRanDZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAae-AOQbF0Kh_TT7fzVzcq4aX08oROPr-tHojWNBsFdRM8LNwTBLu7RwreHZEg_aem_Ic0Kp5IeE31Yc8OZ99D0aw" target="_blank" class="btn">
+            <i class="fa-solid fa-burger"></i> Fazer Pedido Agora
+        </a>
+    </section>
+
+    <section class="diferenciais">
+        <div class="item-dif">
+            <i class="fa-solid fa-fire-burner"></i>
+            <h3>Feito na Brasa</h3>
+            <p>Sabor defumado e suculência incomparável.</p>
+        </div>
+        <div class="item-dif">
+            <i class="fa-solid fa-motorcycle"></i>
+            <h3>Delivery Jacaraípe</h3>
+            <p>Entregamos seu lanche rápido e quentinho.</p>
+        </div>
+        <div class="item-dif">
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>Nossa Loja</h3>
+            <p>AV. Guarani, 687, Jacaraípe-ES</p>
+        </div>
+    </section>
+
+    <section id="cardapio" class="cardapio">
+        <h2>Destaques do Dia</h2>
+        <div class="grid-cardapio">
+            <div class="item-cardapio">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Burger">
+                <div class="info-cardapio">
+                    <h3>Brooklyn Smash</h3>
+                    <p>O clássico do Bronx para matar sua fome.</p>
+                </div>
+            </div>
+            <div class="item-cardapio">
+                <img src="https://images.unsplash.com/photo-1576843776838-032ac46fbb93?auto=format&fit=crop&w=800&q=80" alt="Batata">
+                <div class="info-cardapio">
+                    <h3>Queens Fries</h3>
+                    <p>Batatas crocantes com tempero especial.</p>
+                </div>
+            </div>
+        </div>
+        <a href="https://pedido.brendi.com.br/bronx-lancheteria-das-laranjeiras?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRzdgRanDZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAae-AOQbF0Kh_TT7fzVzcq4aX08oROPr-tHojWNBsFdRM8LNwTBLu7RwreHZEg_aem_Ic0Kp5IeE31Yc8OZ99D0aw" target="_blank" class="btn">Ver Cardápio Completo</a>
+    </section>
+
+    <footer id="contato">
+        <h2>Contatos e Endereço</h2>
+        <div class="contato-info">
+            <p><a href="https://wa.me/5527981093353" target="_blank"><i class="fa-brands fa-whatsapp"></i> (27) 98109-3353</a></p>
+            <p><i class="fa-solid fa-location-dot"></i> AV. Guarani, 687, Jacaraípe-ES</p>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://www.instagram.com/bronxhamburgueria_?igsh=MW5rMzAzYXdoeGxkbQ==" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+        
+        <p style="margin-top: 20px; font-size: 0.8rem; color: #888;">&copy; 2026 Bronx Lanchonete. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
